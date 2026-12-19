@@ -7,7 +7,8 @@
       "scope": "demo-ai-prj",
       "name": "support-bot",
       "identity_id": "principal://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/111111111111/locations/europe-west1/reasoningEngines/2001",
-      "env": "prod"
+      "env": "prod",
+      "owner": "team-support"
     },
     {
       "id": "projects/111111111111/locations/europe-west1/reasoningEngines/2002",
@@ -15,7 +16,8 @@
       "scope": "demo-ai-prj",
       "name": "docs-agent",
       "identity_id": "serviceAccount:docs-agent@demo-ai-prj.iam.gserviceaccount.com",
-      "env": "prod"
+      "env": "prod",
+      "owner": "team-docs"
     },
     {
       "id": "/subscriptions/00000000-0000-0000-0000-00000000aaaa/resourceGroups/ai-rg/providers/Microsoft.CognitiveServices/accounts/demo-foundry/projects/helpdesk/agents/intake",
@@ -23,7 +25,8 @@
       "scope": "00000000-0000-0000-0000-00000000aaaa",
       "name": "intake",
       "identity_id": "55555555-5555-5555-5555-555555555555",
-      "env": "prod"
+      "env": "prod",
+      "owner": "team-helpdesk"
     }
   ],
   "identities": [
@@ -47,8 +50,18 @@
     }
   ],
   "roles": [
-    {"id": "roles/aiplatform.user", "cloud": "gcp", "name": "Vertex AI User", "privilege": "write"},
-    {"id": "a97b65f3-24c7-4388-baec-2e87135dc908", "cloud": "azure", "name": "Cognitive Services User", "privilege": "write"}
+    {
+      "id": "roles/aiplatform.user",
+      "cloud": "gcp",
+      "name": "Vertex AI User",
+      "privilege": "write"
+    },
+    {
+      "id": "a97b65f3-24c7-4388-baec-2e87135dc908",
+      "cloud": "azure",
+      "name": "Cognitive Services User",
+      "privilege": "write"
+    }
   ],
   "grants": [
     {
@@ -64,6 +77,52 @@
       "identity_id": "55555555-5555-5555-5555-555555555555",
       "role_id": "a97b65f3-24c7-4388-baec-2e87135dc908",
       "scope": "/subscriptions/00000000-0000-0000-0000-00000000aaaa/resourceGroups/ai-rg"
+    }
+  ],
+  "guardrails": [
+    {
+      "id": "policies/cloudresourcemanager.googleapis.com%2Fprojects%2Fdemo-ai-prj/denypolicies/agent-guardrail",
+      "cloud": "gcp",
+      "kind": "deny_policy",
+      "scope": "projects/demo-ai-prj",
+      "covers": [
+        "principal://agents.global.org-123456789012.system.id.goog/*",
+        "serviceAccount:docs-agent@demo-ai-prj.iam.gserviceaccount.com"
+      ]
+    },
+    {
+      "id": "ca-workload-identities",
+      "cloud": "azure",
+      "kind": "conditional_access",
+      "scope": "tenant",
+      "covers": [
+        "*"
+      ]
+    }
+  ],
+  "log_configs": [
+    {
+      "cloud": "gcp",
+      "scope": "demo-ai-prj",
+      "service": "aiplatform.googleapis.com",
+      "read_logged": true,
+      "write_logged": true
+    },
+    {
+      "cloud": "azure",
+      "scope": "/subscriptions/00000000-0000-0000-0000-00000000aaaa/resourceGroups/ai-rg/providers/Microsoft.CognitiveServices/accounts/demo-foundry",
+      "service": "Microsoft.CognitiveServices",
+      "read_logged": true,
+      "write_logged": true
+    }
+  ],
+  "usage": [
+    {
+      "identity_id": "serviceAccount:docs-agent@demo-ai-prj.iam.gserviceaccount.com",
+      "role_id": "roles/aiplatform.user",
+      "permissions_total": 40,
+      "permissions_used": 22,
+      "window_days": 90
     }
   ]
 }
