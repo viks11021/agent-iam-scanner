@@ -1,0 +1,69 @@
+{
+  "schema_version": "1",
+  "agents": [
+    {
+      "id": "projects/111111111111/locations/europe-west1/reasoningEngines/2001",
+      "cloud": "gcp",
+      "scope": "demo-ai-prj",
+      "name": "support-bot",
+      "identity_id": "principal://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/111111111111/locations/europe-west1/reasoningEngines/2001",
+      "env": "prod"
+    },
+    {
+      "id": "projects/111111111111/locations/europe-west1/reasoningEngines/2002",
+      "cloud": "gcp",
+      "scope": "demo-ai-prj",
+      "name": "docs-agent",
+      "identity_id": "serviceAccount:docs-agent@demo-ai-prj.iam.gserviceaccount.com",
+      "env": "prod"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-00000000aaaa/resourceGroups/ai-rg/providers/Microsoft.CognitiveServices/accounts/demo-foundry/projects/helpdesk/agents/intake",
+      "cloud": "azure",
+      "scope": "00000000-0000-0000-0000-00000000aaaa",
+      "name": "intake",
+      "identity_id": "55555555-5555-5555-5555-555555555555",
+      "env": "prod"
+    }
+  ],
+  "identities": [
+    {
+      "id": "principal://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/111111111111/locations/europe-west1/reasoningEngines/2001",
+      "cloud": "gcp",
+      "kind": "agent_native",
+      "display_name": "support-bot agent identity"
+    },
+    {
+      "id": "serviceAccount:docs-agent@demo-ai-prj.iam.gserviceaccount.com",
+      "cloud": "gcp",
+      "kind": "custom",
+      "display_name": "docs-agent"
+    },
+    {
+      "id": "55555555-5555-5555-5555-555555555555",
+      "cloud": "azure",
+      "kind": "agent_native",
+      "display_name": "intake agent identity"
+    }
+  ],
+  "roles": [
+    {"id": "roles/aiplatform.user", "cloud": "gcp", "name": "Vertex AI User", "privilege": "write"},
+    {"id": "a97b65f3-24c7-4388-baec-2e87135dc908", "cloud": "azure", "name": "Cognitive Services User", "privilege": "write"}
+  ],
+  "grants": [
+    {
+      "id": "gcp-b1",
+      "cloud": "gcp",
+      "identity_id": "serviceAccount:docs-agent@demo-ai-prj.iam.gserviceaccount.com",
+      "role_id": "roles/aiplatform.user",
+      "scope": "projects/demo-ai-prj"
+    },
+    {
+      "id": "az-ra1",
+      "cloud": "azure",
+      "identity_id": "55555555-5555-5555-5555-555555555555",
+      "role_id": "a97b65f3-24c7-4388-baec-2e87135dc908",
+      "scope": "/subscriptions/00000000-0000-0000-0000-00000000aaaa/resourceGroups/ai-rg"
+    }
+  ]
+}

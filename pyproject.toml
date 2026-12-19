@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-iam-scanner"
+version = "0.1.0"
+description = "Read-only scanner that finds identity gaps around AI agents on GCP and Azure"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Vikas Raut" }]
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.7",
+  "typer>=0.12",
+]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Environment :: Console",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+]
+
+[project.scripts]
+agent-iam-scanner = "agent_iam_scanner.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_iam_scanner"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

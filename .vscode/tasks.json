@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "1. Install OPA (Homebrew)",
+      "type": "shell",
+      "command": "brew install opa && opa version",
+      "problemMatcher": []
+    },
+    {
+      "label": "2. Set up Python venv",
+      "type": "shell",
+      "command": "python3 -m venv .venv && .venv/bin/pip install -e '.[dev]'",
+      "problemMatcher": []
+    },
+    {
+      "label": "3. Run all tests",
+      "type": "shell",
+      "command": "opa test src/agent_iam_scanner/rules -v && .venv/bin/ruff check . && .venv/bin/pytest -q",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "4. Scan the broken example",
+      "type": "shell",
+      "command": ".venv/bin/agent-iam-scanner scan -i examples/broken_estate.json",
+      "problemMatcher": []
+    }
+  ]
+}

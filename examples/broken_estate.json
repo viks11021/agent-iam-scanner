@@ -1,0 +1,179 @@
+{
+  "schema_version": "1",
+  "agents": [
+    {
+      "id": "projects/111111111111/locations/europe-west1/reasoningEngines/1001",
+      "cloud": "gcp",
+      "scope": "demo-ai-prj",
+      "name": "support-bot",
+      "identity_id": "serviceAccount:agents-shared@demo-ai-prj.iam.gserviceaccount.com",
+      "env": "prod",
+      "created": "2026-08-25T10:10:39Z",
+      "source_ref": "aiplatform:projects/111111111111/locations/europe-west1/reasoningEngines/1001"
+    },
+    {
+      "id": "projects/111111111111/locations/europe-west1/reasoningEngines/1002",
+      "cloud": "gcp",
+      "scope": "demo-ai-prj",
+      "name": "docs-agent",
+      "identity_id": "serviceAccount:agents-shared@demo-ai-prj.iam.gserviceaccount.com",
+      "env": "prod",
+      "created": "2026-09-10T12:01:49Z",
+      "source_ref": "aiplatform:projects/111111111111/locations/europe-west1/reasoningEngines/1002"
+    },
+    {
+      "id": "projects/111111111111/locations/europe-west1/reasoningEngines/1003",
+      "cloud": "gcp",
+      "scope": "demo-ai-prj",
+      "name": "triage-agent",
+      "identity_id": "serviceAccount:agents-shared@demo-ai-prj.iam.gserviceaccount.com",
+      "env": "prod",
+      "created": "2026-11-26T15:28:09Z",
+      "source_ref": "aiplatform:projects/111111111111/locations/europe-west1/reasoningEngines/1003"
+    },
+    {
+      "id": "projects/111111111111/locations/europe-west1/reasoningEngines/1004",
+      "cloud": "gcp",
+      "scope": "demo-ai-prj",
+      "name": "mcp-test",
+      "identity_id": "serviceAccount:agents-shared@demo-ai-prj.iam.gserviceaccount.com",
+      "env": "test",
+      "created": "2026-12-16T16:09:59Z",
+      "source_ref": "aiplatform:projects/111111111111/locations/europe-west1/reasoningEngines/1004"
+    },
+    {
+      "id": "projects/111111111111/locations/europe-west1/reasoningEngines/1005",
+      "cloud": "gcp",
+      "scope": "demo-ai-prj",
+      "name": "oauth-demo",
+      "identity_id": "principal://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/111111111111/locations/europe-west1/reasoningEngines/1005",
+      "env": "demo",
+      "created": "2026-10-13T15:32:14Z",
+      "source_ref": "aiplatform:projects/111111111111/locations/europe-west1/reasoningEngines/1005"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-00000000aaaa/resourceGroups/ai-rg/providers/Microsoft.CognitiveServices/accounts/demo-foundry/projects/helpdesk/agents/intake",
+      "cloud": "azure",
+      "scope": "00000000-0000-0000-0000-00000000aaaa",
+      "name": "intake",
+      "identity_id": "11111111-1111-1111-1111-111111111111",
+      "env": "prod",
+      "source_ref": "foundry:demo-foundry/helpdesk/agents/intake"
+    },
+    {
+      "id": "/subscriptions/00000000-0000-0000-0000-00000000aaaa/resourceGroups/ai-rg/providers/Microsoft.CognitiveServices/accounts/demo-foundry/projects/helpdesk/agents/router",
+      "cloud": "azure",
+      "scope": "00000000-0000-0000-0000-00000000aaaa",
+      "name": "router",
+      "identity_id": "11111111-1111-1111-1111-111111111111",
+      "env": "prod",
+      "source_ref": "foundry:demo-foundry/helpdesk/agents/router"
+    }
+  ],
+  "identities": [
+    {
+      "id": "serviceAccount:agents-shared@demo-ai-prj.iam.gserviceaccount.com",
+      "cloud": "gcp",
+      "kind": "custom",
+      "display_name": "agents-shared",
+      "source_ref": "iam:projects/demo-ai-prj/serviceAccounts/agents-shared"
+    },
+    {
+      "id": "principal://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/111111111111/locations/europe-west1/reasoningEngines/1005",
+      "cloud": "gcp",
+      "kind": "agent_native",
+      "display_name": "oauth-demo agent identity"
+    },
+    {
+      "id": "deleted:serviceAccount:old-agent@demo-ai-prj.iam.gserviceaccount.com?uid=104857600000000000001",
+      "cloud": "gcp",
+      "kind": "unknown",
+      "exists": false,
+      "display_name": "old-agent (deleted)"
+    },
+    {
+      "id": "11111111-1111-1111-1111-111111111111",
+      "cloud": "azure",
+      "kind": "managed",
+      "display_name": "helpdesk project identity (legacy agents)",
+      "source_ref": "graph:servicePrincipals/11111111-1111-1111-1111-111111111111"
+    },
+    {
+      "id": "22222222-2222-2222-2222-222222222222",
+      "cloud": "azure",
+      "kind": "unknown",
+      "exists": false
+    },
+    {
+      "id": "33333333-3333-3333-3333-333333333333",
+      "cloud": "azure",
+      "kind": "unknown",
+      "exists": false
+    },
+    {
+      "id": "44444444-4444-4444-4444-444444444444",
+      "cloud": "azure",
+      "kind": "agent_native",
+      "display_name": "retired-summariser",
+      "source_ref": "graph:servicePrincipals/microsoft.graph.agentIdentity/44444444-4444-4444-4444-444444444444"
+    }
+  ],
+  "roles": [
+    {"id": "roles/editor", "cloud": "gcp", "name": "Editor", "privilege": "admin"},
+    {"id": "roles/aiplatform.user", "cloud": "gcp", "name": "Vertex AI User", "privilege": "write"},
+    {"id": "roles/logging.configWriter", "cloud": "gcp", "name": "Logs Configuration Writer", "privilege": "log_tamper"},
+    {"id": "b24988ac-6180-42a0-ab88-20f7382dd24c", "cloud": "azure", "name": "Contributor", "privilege": "admin"},
+    {"id": "acdd72a7-3385-48ef-bd42-f606fba81ae7", "cloud": "azure", "name": "Reader", "privilege": "read"},
+    {"id": "a97b65f3-24c7-4388-baec-2e87135dc908", "cloud": "azure", "name": "Cognitive Services User", "privilege": "write"}
+  ],
+  "grants": [
+    {
+      "id": "gcp-b1",
+      "cloud": "gcp",
+      "identity_id": "serviceAccount:agents-shared@demo-ai-prj.iam.gserviceaccount.com",
+      "role_id": "roles/aiplatform.user",
+      "scope": "projects/demo-ai-prj",
+      "source_ref": "iam-policy:projects/demo-ai-prj"
+    },
+    {
+      "id": "gcp-b2",
+      "cloud": "gcp",
+      "identity_id": "serviceAccount:agents-shared@demo-ai-prj.iam.gserviceaccount.com",
+      "role_id": "roles/logging.configWriter",
+      "scope": "projects/demo-ai-prj",
+      "source_ref": "iam-policy:projects/demo-ai-prj"
+    },
+    {
+      "id": "gcp-b3",
+      "cloud": "gcp",
+      "identity_id": "deleted:serviceAccount:old-agent@demo-ai-prj.iam.gserviceaccount.com?uid=104857600000000000001",
+      "role_id": "roles/editor",
+      "scope": "projects/demo-ai-prj",
+      "source_ref": "iam-policy:projects/demo-ai-prj"
+    },
+    {
+      "id": "az-ra1",
+      "cloud": "azure",
+      "identity_id": "22222222-2222-2222-2222-222222222222",
+      "role_id": "b24988ac-6180-42a0-ab88-20f7382dd24c",
+      "scope": "/providers/Microsoft.Management/managementGroups/demo-mg",
+      "source_ref": "arm:roleAssignments/az-ra1"
+    },
+    {
+      "id": "az-ra2",
+      "cloud": "azure",
+      "identity_id": "33333333-3333-3333-3333-333333333333",
+      "role_id": "acdd72a7-3385-48ef-bd42-f606fba81ae7",
+      "scope": "/subscriptions/00000000-0000-0000-0000-00000000aaaa",
+      "source_ref": "arm:roleAssignments/az-ra2"
+    },
+    {
+      "id": "az-ra3",
+      "cloud": "azure",
+      "identity_id": "44444444-4444-4444-4444-444444444444",
+      "role_id": "a97b65f3-24c7-4388-baec-2e87135dc908",
+      "scope": "/subscriptions/00000000-0000-0000-0000-00000000aaaa/resourceGroups/ai-rg",
+      "source_ref": "arm:roleAssignments/az-ra3"
+    }
+  ]
+}
