@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agent-iam-scanner"
-version = "0.1.0"
+version = "0.2.0"
 description = "Read-only scanner that finds identity gaps around AI agents on GCP and Azure"
 readme = "README.md"
 license = "Apache-2.0"
@@ -22,6 +22,14 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
+gcp = [
+  "google-auth>=2.29",
+  "requests>=2.31",
+]
+azure = [
+  "azure-identity>=1.16",
+  "requests>=2.31",
+]
 dev = [
   "pytest>=8",
   "ruff>=0.5",

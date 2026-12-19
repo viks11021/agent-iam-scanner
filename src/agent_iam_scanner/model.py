@@ -46,6 +46,7 @@ class Agent(_Strict):
     identity_id: str = Field(description="Identity the agent runs as")
     env: str | None = Field(default=None, description="prod, test, demo... from labels or tags")
     created: str | None = Field(default=None, description="ISO 8601 creation time")
+    owner: str | None = Field(default=None, description="Owner or team from labels or tags")
     source_ref: str = Field(default="", description="Pointer to the raw API record")
 
 
@@ -123,6 +124,31 @@ class Graph(_Strict):
 
     def to_opa_input(self) -> dict:
         return self.model_dump(mode="json")
+
+    @classmethod
+    def merge(cls, graphs: list[Graph]) -> Graph:
+        """Combine graphs from several projects, subscriptions or files.
+
+        Identities and roles that appear in more than one graph are kept once.
+        """
+        out = cls()
+        seen_identities: set[tuple[str, str]] = set()
+        seen_roles: set[tuple[str, str]] = set()
+        for g in graphs:
+            out.agents += g.agents
+            out.grants += g.grants
+            out.guardrails += g.guardrails
+            out.log_configs += g.log_configs
+            out.usage += g.usage
+            for i in g.identities:
+                if (i.cloud, i.id) not in seen_identities:
+                    seen_identities.add((i.cloud, i.id))
+                    out.identities.append(i)
+            for r in g.roles:
+                if (r.cloud, r.id) not in seen_roles:
+                    seen_roles.add((r.cloud, r.id))
+                    out.roles.append(r)
+        return out
 
 
 class Severity(str, Enum):
